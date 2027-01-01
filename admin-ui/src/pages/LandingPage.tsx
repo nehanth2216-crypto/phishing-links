@@ -75,7 +75,7 @@ const FEATURES = [
 ];
 
 const STEPS_HOW = [
-  { num: 1, title: "Click a Link", desc: "Browse normally — LinkGuard intercepts clicks before navigation.", icon: Link2 },
+  { num: 1, title: "Click a Link", desc: "Browse normally — LinkSentinel AI intercepts clicks before navigation.", icon: Link2 },
   { num: 2, title: "Analyze", desc: "Our offline ML model and policy engine inspect the URL.", icon: ScanSearch },
   { num: 3, title: "Get a Warning", desc: "See a clear plain-English verdict before proceeding.", icon: ShieldCheck },
   { num: 4, title: "Stay Safe", desc: "Avoid phishing scams, spoofs, and credential traps.", icon: CheckCircle2 },
@@ -128,8 +128,8 @@ const MARQUEE_ITEMS = [
 
 const FAQS = [
   {
-    q: "Why is LinkGuard distributed as a direct ZIP instead of the Chrome Web Store?",
-    a: "Small firms self-host LinkGuard and roll it out via Load unpacked or enterprise managed policy JSON (chrome.storage.managed) without depending on a public store listing.",
+    q: "Why is LinkSentinel AI distributed as a direct ZIP instead of the Chrome Web Store?",
+    a: "Small firms self-host LinkSentinel AI and roll it out via Load unpacked or enterprise managed policy JSON (chrome.storage.managed) without depending on a public store listing.",
   },
   {
     q: "Do I need to sign in to test a URL on this page?",
@@ -137,7 +137,7 @@ const FAQS = [
   },
   {
     q: "How do I connect the Chrome extension after loading it?",
-    a: "Open Admin Console → Settings / API Keys, generate an extension key (stored as an HMAC-SHA256 hash), then paste your Server URL and key into LinkGuard Options.",
+    a: "Open Admin Console → Settings / API Keys, generate an extension key (stored as an HMAC-SHA256 hash), then paste your Server URL and key into LinkSentinel AI Options.",
   },
   {
     q: "What does the Starter model badge mean?",
@@ -267,7 +267,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
           setScanError(err.message);
         }
       } else {
-        setScanError("Could not connect to the LinkGuard backend. Ensure the server is running and try again.");
+        setScanError("Could not connect to the LinkSentinel AI backend. Ensure the server is running and try again.");
       }
     } finally {
       setScanLoading(false);
@@ -485,7 +485,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
             </h1>
 
             <p className="mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#cbd5e1] lg:text-[16px]">
-              Check any suspicious link live below. LinkGuard scores 39 offline URL features before Chromium navigates and explains every warning in plain English.
+              Check any suspicious link live below. LinkSentinel AI scores 39 offline URL features before Chromium navigates and explains every warning in plain English.
             </p>
 
             {/* Instant Live Hero URL Scanner */}
@@ -614,7 +614,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-[#cbd5e1]">Connecting to LinkGuard ML engine…</div>
+                  <div className="text-xs text-[#cbd5e1]">Connecting to LinkSentinel AI ML engine…</div>
                 )}
               </div>
             </div>
@@ -652,7 +652,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
 
             <img
               src="/images/hero-shield.jpg"
-              alt="LinkGuard glowing blueberry shield blocking a phishing link warning"
+              alt="LinkSentinel AI glowing blueberry shield blocking a phishing link warning"
               className="artwork-blend-hero animate-float-slow relative z-10 aspect-[4/3] max-h-[min(58svh,430px)] w-full max-w-[520px] object-contain"
             />
 
@@ -758,7 +758,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                     Simple. Smart. Secure.
                   </h2>
                   <p className="mt-1 text-[15px] text-[#cbd5e1]">
-                    LinkGuard protects every click in four lightweight steps. Hover or click any step.
+                    LinkSentinel AI protects every click in four lightweight steps. Hover or click any step.
                   </p>
                 </div>
                 <span className="font-mono-tight rounded-full border border-indigo-400/30 bg-indigo-500/12 px-3 py-1 text-xs text-indigo-200">
@@ -985,7 +985,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                     Get started in minutes
                   </h2>
                   <p className="mt-1.5 text-sm text-[#cbd5e1]">
-                    Follow these simple steps to load LinkGuard onto any Chromium browser.
+                    Follow these simple steps to load LinkSentinel AI onto any Chromium browser.
                   </p>
                 </div>
 
@@ -1042,7 +1042,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                   <div>
                     <div className="eyebrow-pill">Security Insights</div>
                     <h2 className="mt-3 text-2xl font-bold tracking-[-0.02em] text-white">
-                      How LinkGuard inspects every link
+                      How LinkSentinel AI inspects every link
                     </h2>
                     <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-[#cbd5e1]">
                       No suspicious page is ever visited or rendered to decide if it is safe. All classification runs on URL features, verified policies, and local catalogs.
@@ -1209,7 +1209,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         </div>
         <div className="border-t border-white/[0.08]">
           <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs text-[#94a3b8] sm:px-8 lg:px-10">
-            <span>© 2027 LinkGuard · Cehpoint Self-Hosted Edition</span>
+            <span>© 2027 LinkSentinel AI · Cehpoint Self-Hosted Edition</span>
             <span className="font-mono-tight inline-flex items-center gap-1.5 text-[#cbd5e1]">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               v{meta?.version || "0.1.0"}

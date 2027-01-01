@@ -92,7 +92,7 @@ function AdminConsole({ onGoHome }: { onGoHome: () => void }) {
   if (checkingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#0c0e1a] text-xs text-neutral-400">
-        Opening LinkGuard Console…
+        Opening LinkSentinel AI Console…
       </div>
     );
   }

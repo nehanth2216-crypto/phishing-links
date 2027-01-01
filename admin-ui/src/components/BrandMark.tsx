@@ -27,7 +27,10 @@ export function BrandMark({ size = 30, showWordmark = true }: { size?: number; s
         <circle cx="24" cy="8" r="2.6" fill="#818cf8" />
       </svg>
       {showWordmark && (
-        <span className="text-[15px] font-bold tracking-[-0.02em] text-[#eef2ff]">LinkGuard</span>
+        <span className="inline-flex items-baseline gap-1 text-[15px] font-bold tracking-[-0.02em] text-[#eef2ff] whitespace-nowrap">
+          <span>LinkSentinel</span>
+          <span className="text-[#818cf8]">AI</span>
+        </span>
       )}
     </span>
   );
