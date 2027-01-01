@@ -230,8 +230,8 @@ function BrowserIconsRow() {
 export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
   const scannerRef = useRef<HTMLDivElement>(null);
   const [meta, setMeta] = useState<ExtensionMetaResponse | null>(null);
-  const [activePreset, setActivePreset] = useState<"allow" | "warn" | "block" | null>("block");
-  const [scanInput, setScanInput] = useState<string>(PRESETS[2].url);
+  const [activePreset, setActivePreset] = useState<"allow" | "warn" | "block" | null>(null);
+  const [scanInput, setScanInput] = useState<string>("");
   const [scanResult, setScanResult] = useState<PublicScanResponse | null>(null);
   const [scanLoading, setScanLoading] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
@@ -276,7 +276,6 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
 
   useEffect(() => {
     void api.extensionMeta().then(setMeta).catch(() => setMeta({ available: false }));
-    void runScan(PRESETS[2].url);
   }, []);
 
   useEffect(() => {
@@ -542,10 +541,16 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                 ))}
               </div>
 
-              {/* Compact live result readout */}
+              {/* Compact live result readout — stays empty until user checks a URL */}
               <div
                 className={`relative mt-3 overflow-hidden rounded-lg border px-3.5 py-2.5 transition-all ${
-                  scanLoading ? "scan-shimmer border-indigo-400/40 bg-indigo-950/30" : verdictStyle.box
+                  scanLoading
+                    ? "scan-shimmer border-indigo-400/40 bg-indigo-950/30"
+                    : scanError
+                    ? "border-red-500/45 bg-red-950/30"
+                    : scanResult
+                    ? verdictStyle.box
+                    : "border-white/12 bg-white/[0.03]"
                 }`}
               >
                 {scanError ? (
@@ -614,7 +619,10 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                     )}
                   </div>
                 ) : (
-                  <div className="text-xs text-[#cbd5e1]">Connecting to LinkSentinel AI ML engine…</div>
+                  <div className="flex items-center gap-2 text-xs text-[#cbd5e1]">
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]" />
+                    <span>{scanLoading ? "Analyzing URL…" : "Enter a URL above or pick a preset to run a live check."}</span>
+                  </div>
                 )}
               </div>
             </div>
@@ -663,8 +671,8 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                 Live Scan Status
               </div>
               <div className="mt-1 flex items-center gap-2 text-[13px] font-semibold text-white">
-                <span className={`h-2 w-2 rounded-full ${verdictStyle.dot}`} />
-                <span>{scanResult ? `${verdictStyle.label} (${scanResult.risk_score_100}/100)` : "Ready"}</span>
+                <span className={`h-2 w-2 rounded-full ${scanResult ? verdictStyle.dot : "bg-indigo-400 shadow-[0_0_8px_#818cf8]"}`} />
+                <span>{scanResult ? `${verdictStyle.label} (${scanResult.risk_score_100}/100)` : scanLoading ? "Scanning…" : "Ready to scan"}</span>
               </div>
             </div>
 
@@ -684,7 +692,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                 39 features · &lt; 50ms
               </div>
               <div className="font-mono-tight mt-0.5 text-[11px] text-[#94a3b8]">
-                Model: {scanResult?.model_version || "loading…"}
+                {scanResult?.model_version ? `Model: ${scanResult.model_version}` : "Hybrid ML + Rules"}
               </div>
             </div>
           </div>
@@ -852,8 +860,9 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-emerald-200">Protection active</div>
                     <div className="font-mono-tight truncate text-[11px] text-[#cbd5e1]">
-                      Connected · {scanResult?.model_version || "loading…"}
-                      {scanResult?.is_starter_model ? " (starter)" : ""}
+                      {scanResult?.model_version
+                        ? `Connected · ${scanResult.model_version}${scanResult.is_starter_model ? " (starter)" : ""}`
+                        : "Ready · Paste any URL to scan"}
                     </div>
                   </div>
                 </div>
@@ -949,7 +958,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
                     </div>
                   ) : (
                     <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-4 text-center text-xs text-[#cbd5e1]">
-                      Scanning URL…
+                      {scanLoading ? "Scanning URL…" : "No URL scanned yet. Enter a URL below or choose a sample."}
                     </div>
                   )}
                 </div>
