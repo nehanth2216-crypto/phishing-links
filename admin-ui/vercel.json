@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://linkguard-backend.onrender.com/api/:path*"
+      "destination": "https://linkguard-backend-r5ux.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
