@@ -1144,7 +1144,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
               </p>
               <div className="obsidian-card font-mono-tight mt-5 space-y-1.5 overflow-hidden p-4 text-xs leading-relaxed text-[#cbd5e1]">
                 <div><span className="text-[#94a3b8]">Version:</span> <span className="text-white">v{meta?.version || "0.1.0"} (Manifest V3)</span></div>
-                <div><span className="text-[#94a3b8]">Archive:</span> <span className="text-white">{meta?.filename || "linkguard-extension.zip"}{meta?.size_kb ? ` (${meta.size_kb} KB)` : ""}</span></div>
+                <div><span className="text-[#94a3b8]">Archive:</span> <span className="text-white">{meta?.filename || "linksentinel-ai-extension.zip"}{meta?.size_kb ? ` (${meta.size_kb} KB)` : ""}</span></div>
                 <div className="break-all"><span className="text-[#94a3b8]">SHA-256:</span> <span className="text-[#e2e8f0]">{meta?.sha256 || "Build extension/dist to generate"}</span></div>
               </div>
             </div>

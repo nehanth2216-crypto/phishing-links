@@ -41,7 +41,7 @@ def _build_extension_bundle() -> tuple[bytes, dict] | tuple[None, None]:
 
         manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
         version = str(manifest.get("version", "0.1.0"))
-        filename = f"linkguard-extension-v{version}.zip"
+        filename = f"linksentinel-ai-extension-v{version}.zip"
 
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
