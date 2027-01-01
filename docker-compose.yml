@@ -1,0 +1,94 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: plc-backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////app/data/phishing_checker.db}
+      MODEL_STORE_DIR: /app/model_store
+      ENABLE_SANDBOX_FETCH: ${ENABLE_SANDBOX_FETCH:-false}
+      SANDBOX_URL: http://sandbox:8090
+      REDIS_URL: ${REDIS_URL:-}
+    volumes:
+      - plc_data:/app/data
+      - plc_models:/app/model_store
+    networks:
+      - app_net
+      - sandbox_internal
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Optional isolated headless Chromium worker (disabled by default).
+  # Start with: docker compose --profile sandbox up --build
+  sandbox:
+    profiles: ["sandbox"]
+    build:
+      context: ./sandbox
+      dockerfile: Dockerfile
+    container_name: plc-sandbox
+    environment:
+      SANDBOX_INTERNAL_TOKEN: ${SANDBOX_INTERNAL_TOKEN:-}
+    networks:
+      - sandbox_internal
+      - sandbox_egress
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    restart: unless-stopped
+
+  # Optional Redis cache backend for multi-worker deployments.
+  # Start with: docker compose --profile redis up --build
+  redis:
+    profiles: ["redis"]
+    image: redis:7-alpine
+    container_name: plc-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - app_net
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  app_net:
+    driver: bridge
+  sandbox_internal:
+    driver: bridge
+    internal: true
+  sandbox_egress:
+    driver: bridge
+
+volumes:
+  plc_data:
+  plc_models:

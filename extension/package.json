@@ -1,0 +1,16 @@
+{
+  "name": "cehpoint-phishing-link-checker-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "validate": "node scripts/validate_manifest.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.318",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3"
+  }
+}

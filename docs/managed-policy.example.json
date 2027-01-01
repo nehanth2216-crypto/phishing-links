@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "apiBaseUrl": "https://linkguard.yourfirm.internal",
+  "apiKey": "REPLACE_WITH_ISSUED_PLK_EXTENSION_KEY",
+  "failPolicy": "open",
+  "requestTimeoutMs": 3500,
+  "cacheTtlSeconds": 60,
+  "allowProceedOnBlock": true
+}

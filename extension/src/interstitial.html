@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link Safety Check — Cehpoint Link Guard</title>
+    <link rel="stylesheet" href="interstitial.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section id="card" class="card card-warn">
+        <div class="badge" id="badge">Warning</div>
+        <h1 id="heading">This link may be unsafe</h1>
+        <p id="summary" class="lead">
+          We paused this page so you can double-check it before entering any personal or work information.
+        </p>
+
+        <div class="url-box">
+          <div class="label">Website address</div>
+          <div id="url-display" class="url-text">Loading…</div>
+          <div id="legend" class="legend"></div>
+        </div>
+
+        <div class="reasons-box">
+          <div class="label">Why this link was flagged</div>
+          <ul id="reasons-list" class="reasons"></ul>
+        </div>
+
+        <div class="actions">
+          <button id="btn-back" type="button" class="btn btn-primary">Go Back to Safety</button>
+          <button id="btn-fp-toggle" type="button" class="btn btn-secondary">Report False Positive</button>
+          <button id="btn-proceed" type="button" class="btn btn-ghost">Proceed Anyway</button>
+        </div>
+
+        <form id="fp-form" class="fp-form hidden">
+          <label for="fp-note" class="label">Optional note for your IT administrator</label>
+          <input id="fp-note" type="text" maxlength="500" placeholder="e.g., Shared by our vendor or accounting team" />
+          <div class="fp-actions">
+            <button id="btn-fp-submit" type="submit" class="btn btn-secondary">Send Report</button>
+            <span id="fp-status" class="fp-status"></span>
+          </div>
+        </form>
+
+        <p id="starter-note" class="footnote hidden">
+          Checked with the starter model — contact your IT administrator if this site is expected.
+        </p>
+      </section>
+    </main>
+    <script src="interstitial.js"></script>
+  </body>
+</html>

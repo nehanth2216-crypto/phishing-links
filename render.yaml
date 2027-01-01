@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: linkguard-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENV
+        value: prod
+      - key: DEV_AUTO_LOGIN
+        value: "false"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: API_KEY_PEPPER
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////app/data/phishing_checker.db
+      - key: MODEL_STORE_DIR
+        value: /app/model_store
+      - key: ENABLE_SANDBOX_FETCH
+        value: "false"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://linkguard.vercel.app
+    # For persistent SQLite verdicts, rules, API keys, and retrained models across deploys,
+    # upgrade `plan: starter` and uncomment the disk below:
+    # disk:
+    #   name: linkguard-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

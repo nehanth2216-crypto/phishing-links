@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Enable link checking",
+      "description": "When set by IT policy, controls whether Link Guard checks links."
+    },
+    "apiBaseUrl": {
+      "type": "string",
+      "title": "Link Guard Server URL",
+      "description": "Base URL of your firm's Phishing Link Checker backend (e.g., https://linkguard.internal)."
+    },
+    "apiKey": {
+      "type": "string",
+      "title": "Extension API Key",
+      "description": "Hashed server-side API key issued from the Link Guard Admin Console."
+    },
+    "failPolicy": {
+      "type": "string",
+      "enum": ["open", "closed"],
+      "title": "Failure Policy",
+      "description": "Choose 'open' to allow links if the server is unreachable, or 'closed' to show a warning."
+    },
+    "requestTimeoutMs": {
+      "type": "integer",
+      "title": "Request Timeout (ms)",
+      "description": "Timeout for each /api/v1/check request (500-10000 ms)."
+    },
+    "cacheTtlSeconds": {
+      "type": "integer",
+      "title": "Client Cache TTL (seconds)",
+      "description": "Short local in-memory cache lifetime (10-300 seconds)."
+    },
+    "allowProceedOnBlock": {
+      "type": "boolean",
+      "title": "Allow Proceed Anyway on Block",
+      "description": "If false, hides the Proceed Anyway button on hard 'block' verdicts."
+    }
+  }
+}

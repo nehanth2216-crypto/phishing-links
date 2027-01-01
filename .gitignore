@@ -1,0 +1,47 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend builds
+node_modules/
+admin-ui/dist/
+extension/dist/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data & databases
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# Candidate / scratch models (keep bundled starter model tracked!)
+model_store/versions/*
+!model_store/versions/v1.0.0-starter/
+model_store/versions/v1.0.0-starter/*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LinkGuard</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup-body">
+    <div class="header">
+      <h1 class="title">LinkGuard</h1>
+      <span id="status-pill" class="pill">Protected</span>
+    </div>
+
+    <div id="status-banner" class="status-banner">
+      <span class="status-dot"></span>
+      <div>
+        <div id="status-main" class="status-main">Protection active</div>
+        <p id="server-line" class="status-line">—</p>
+      </div>
+    </div>
+
+    <form id="manual-scan-form" class="card-box">
+      <label for="manual-url" class="box-label">Manual URL Scanner</label>
+      <div class="scan-row">
+        <input id="manual-url" type="text" placeholder="https://example.com/login" />
+        <button id="btn-scan" type="submit" class="btn btn-primary">Scan</button>
+      </div>
+      <div id="scan-result" class="scan-result" style="display: none"></div>
+    </form>
+
+    <label class="checkbox-row">
+      <input id="toggle-enabled" type="checkbox" />
+      <span>Enable automatic link checking</span>
+    </label>
+
+    <div class="btn-row">
+      <button id="btn-test" type="button" class="btn btn-secondary">Test</button>
+      <button id="btn-clear" type="button" class="btn btn-secondary">Clear Cache</button>
+      <button id="btn-options" type="button" class="btn btn-secondary">Options</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+
+    <div class="footer-meta">
+      <span id="cache-line">0 cached</span>
+      <span>v0.1.0</span>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

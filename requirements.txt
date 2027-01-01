@@ -1,0 +1,3 @@
+# Forwarding file for root-based Python deployments (e.g. Render native Python).
+# Production dependencies live in backend/requirements.txt (no dev/test bloat).
+-r backend/requirements.txt
