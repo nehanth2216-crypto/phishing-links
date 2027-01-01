@@ -10,7 +10,7 @@ body {
 }
 
 .popup-body {
-  width: 344px;
+  width: 364px;
   padding: 14px;
 }
 
@@ -52,69 +52,231 @@ body {
   color: #a3a3a3;
 }
 
-.status-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 11px;
-  border-radius: 6px;
-  border: 1px solid rgba(22, 163, 74, 0.4);
-  background: rgba(22, 163, 74, 0.1);
+.risk-card {
+  border-radius: 8px;
+  padding: 11px 12px;
+  border: 1px solid #292e4b;
+  background: #111425;
   margin-bottom: 10px;
 }
 
-.status-banner.off {
-  border-color: #373d61;
-  background: #141728;
+.risk-card.safe {
+  border-color: rgba(22, 163, 74, 0.5);
+  background: rgba(22, 163, 74, 0.08);
 }
 
-.status-banner.preview {
+.risk-card.suspicious {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: rgba(217, 119, 6, 0.1);
+}
+
+.risk-card.phishing {
+  border-color: rgba(220, 38, 38, 0.6);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.risk-card.scanning {
   border-color: rgba(129, 140, 248, 0.45);
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(99, 102, 241, 0.09);
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: #22c55e;
-  flex-shrink: 0;
+.risk-card.error {
+  border-color: rgba(217, 119, 6, 0.5);
+  background: rgba(217, 119, 6, 0.08);
 }
 
-.status-banner.off .status-dot {
-  background: #71717a;
+.risk-card.muted {
+  border-color: #2c3250;
+  background: #131627;
 }
 
-.status-banner.preview .status-dot {
-  background: #818cf8;
+.risk-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
 }
 
-.status-main {
+.risk-card-top .box-label {
+  margin-bottom: 0;
+}
+
+.mini-btn {
+  background: transparent;
+  border: 1px solid #373d61;
+  color: #c7d2fe;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-btn:hover:not(:disabled) {
+  background: #232740;
+}
+
+.mini-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.tab-host {
   font-size: 12px;
   font-weight: 600;
+  color: #eef2ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.score-number {
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #eef2ff;
+}
+
+.score-denom {
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-left: 2px;
+}
+
+.tier-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #373d61;
+  color: #cbd5e1;
+  background: #1e2238;
+  white-space: nowrap;
+}
+
+.tier-pill.safe {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(22, 163, 74, 0.18);
   color: #86efac;
 }
 
-.status-banner.off .status-main {
-  color: #d4d4d8;
+.tier-pill.suspicious {
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(217, 119, 6, 0.2);
+  color: #fcd34d;
 }
 
-.status-banner.preview .status-main {
+.tier-pill.phishing {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(220, 38, 38, 0.22);
+  color: #fca5a5;
+}
+
+.tier-pill.scanning {
+  border-color: rgba(129, 140, 248, 0.5);
+  background: rgba(99, 102, 241, 0.18);
   color: #c7d2fe;
 }
 
-.status-line {
+.tier-pill.warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(217, 119, 6, 0.18);
+  color: #fcd34d;
+}
+
+.risk-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.risk-bar-track.compact {
+  height: 5px;
+  margin: 5px 0;
+}
+
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #64748b;
+  transition: width 180ms ease;
+}
+
+.risk-bar-fill.safe {
+  background: #22c55e;
+}
+
+.risk-bar-fill.suspicious {
+  background: #f59e0b;
+}
+
+.risk-bar-fill.phishing {
+  background: #ef4444;
+}
+
+.risk-bar-fill.scanning {
+  background: #818cf8;
+}
+
+.risk-message {
+  margin: 0;
   font-size: 11px;
-  color: #a3a3a3;
-  margin: 2px 0;
-  word-break: break-all;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+.reason-list {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.reason-list li + li {
+  margin-top: 3px;
+}
+
+.risk-meta {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.fix-row {
+  margin-top: 8px;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .card-box {
   background: #111425;
   border: 1px solid #292e4b;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 10px;
   margin-bottom: 10px;
 }
@@ -125,7 +287,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #737373;
+  color: #94a3b8;
   margin-bottom: 6px;
 }
 
@@ -152,6 +314,7 @@ body {
   padding: 8px;
   border: 1px solid #292e4b;
   font-size: 11px;
+  line-height: 1.35;
 }
 
 .scan-result.safe {
@@ -160,16 +323,45 @@ body {
   color: #dcfce7;
 }
 
-.scan-result.warn {
+.scan-result.warn,
+.scan-result.suspicious {
   border-color: rgba(217, 119, 6, 0.45);
   background: rgba(217, 119, 6, 0.12);
   color: #fef3c7;
 }
 
-.scan-result.block {
-  border-color: rgba(220, 38, 38, 0.45);
-  background: rgba(220, 38, 38, 0.12);
+.scan-result.block,
+.scan-result.phishing {
+  border-color: rgba(220, 38, 38, 0.5);
+  background: rgba(220, 38, 38, 0.14);
   color: #fee2e2;
+}
+
+.manual-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sim-tag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: #e2e8f0;
+}
+
+.manual-msg {
+  margin-top: 3px;
+}
+
+.manual-reason {
+  margin-top: 3px;
+  font-size: 10px;
+  opacity: 0.9;
 }
 
 .pill {

@@ -101,7 +101,7 @@ def public_scan(
     sandbox fetching, or DB persistence. Extension traffic must use
     API-key-authenticated ``POST /api/v1/check``.
     """
-    allowed, retry_after = state.rate_limiter.check(f"pubscan:ip:{client_ip}", 30)
+    allowed, retry_after = state.rate_limiter.check(f"pubscan:ip:{client_ip}", 90)
     if not allowed:
         raise ApiError(
             status.HTTP_429_TOO_MANY_REQUESTS,

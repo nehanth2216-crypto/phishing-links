@@ -77,15 +77,27 @@ function init(): void {
       return;
     }
 
+    const scoreSuffix =
+      typeof pending.score100 === "number"
+        ? ` · ${pending.score100}/100${
+            pending.riskLevel === "HIGH"
+              ? " High Risk"
+              : pending.riskLevel === "MEDIUM"
+              ? " Medium Risk"
+              : ""
+          }`
+        : "";
     if (pending.verdict === "block") {
       card.className = "card card-block";
-      badge.textContent = "Blocked";
+      badge.textContent = `Blocked${scoreSuffix}`;
       heading.textContent = "We blocked a suspected phishing site";
       summary.textContent =
         "This website shows strong signs of trying to trick people or steal sign-in information.";
     } else {
       card.className = "card card-warn";
-      badge.textContent = pending.isFailClosedFallback ? "Check Unavailable" : "Warning";
+      badge.textContent = pending.isFailClosedFallback
+        ? "Check Unavailable"
+        : `Warning${scoreSuffix}`;
       heading.textContent = pending.isFailClosedFallback
         ? "Could not verify this link right now"
         : "Please double-check this link";

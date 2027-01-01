@@ -1,5 +1,15 @@
 export type FailPolicy = "open" | "closed";
 export type VerdictKind = "allow" | "warn" | "block";
+export type PredictionKind = "SAFE" | "SUSPICIOUS" | "PHISHING";
+export type RiskLevelKind = "LOW" | "MEDIUM" | "HIGH";
+export type TabScanStatus =
+  | "scanning"
+  | "safe"
+  | "suspicious"
+  | "phishing"
+  | "skipped"
+  | "paused"
+  | "error";
 
 export interface ExtensionConfig {
   enabled: boolean;
@@ -71,11 +81,14 @@ export interface PendingVerdict {
   token: string;
   targetUrl: string;
   verdict: "warn" | "block";
+  prediction?: PredictionKind;
   score100?: number;
+  riskLevel?: RiskLevelKind;
   reasons: string[];
   highlights: HighlightSpan[];
   verdictId: string | null;
   isStarterModel: boolean;
+  isSimulatedDomain?: boolean;
   allowProceed: boolean;
   isFailClosedFallback: boolean;
   createdAt: number;
@@ -83,9 +96,42 @@ export interface PendingVerdict {
 
 export interface CheckOutcome {
   action: "allow" | "interstitial";
+  verdict?: VerdictKind;
+  prediction?: PredictionKind;
   score100?: number;
+  riskLevel?: RiskLevelKind;
+  reasons?: string[];
+  highlights?: HighlightSpan[];
+  source?: string;
+  modelVersion?: string | null;
+  isStarterModel?: boolean;
+  isSimulatedDomain?: boolean;
+  verdictId?: string | null;
+  bypassed?: boolean;
+  isTimeout?: boolean;
   pending?: PendingVerdict;
   errorMessage?: string;
+}
+
+export interface TabRiskState {
+  tabId: number;
+  url: string;
+  host: string;
+  status: TabScanStatus;
+  verdict?: VerdictKind;
+  prediction?: PredictionKind;
+  score100?: number;
+  riskLevel?: RiskLevelKind;
+  reasons: string[];
+  highlights?: HighlightSpan[];
+  source?: string;
+  modelVersion?: string | null;
+  isStarterModel?: boolean;
+  isSimulatedDomain?: boolean;
+  bypassed?: boolean;
+  errorMessage?: string;
+  skipReason?: string;
+  checkedAt: number;
 }
 
 export interface HealthResult {

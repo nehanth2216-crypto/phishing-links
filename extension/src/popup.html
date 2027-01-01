@@ -8,16 +8,35 @@
   <body class="popup-body">
     <div class="header">
       <h1 class="title">LinkSentinel AI</h1>
-      <span id="status-pill" class="pill">Protected</span>
+      <span id="status-pill" class="pill pill-preview">Live Scan</span>
     </div>
 
-    <div id="status-banner" class="status-banner">
-      <span class="status-dot"></span>
-      <div>
-        <div id="status-main" class="status-main">Protection active</div>
-        <p id="server-line" class="status-line">—</p>
+    <section id="tab-card" class="risk-card scanning">
+      <div class="risk-card-top">
+        <span class="box-label">Current Tab Risk Factor</span>
+        <button id="btn-rescan" type="button" class="mini-btn" title="Rescan current tab">Rescan</button>
       </div>
-    </div>
+
+      <div id="tab-host" class="tab-host">Checking active tab…</div>
+
+      <div class="score-row">
+        <div class="score-number">
+          <span id="tab-score">—</span><span class="score-denom">/100</span>
+        </div>
+        <span id="tab-tier-pill" class="tier-pill scanning">Scanning…</span>
+      </div>
+
+      <div class="risk-bar-track" aria-hidden="true">
+        <div id="tab-risk-bar" class="risk-bar-fill" style="width: 0%"></div>
+      </div>
+
+      <p id="tab-message" class="risk-message">Analyzing this website address…</p>
+      <ul id="tab-reasons" class="reason-list hidden"></ul>
+      <div id="tab-meta" class="risk-meta hidden"></div>
+      <div id="localhost-fix" class="fix-row hidden">
+        <button id="btn-use-cloud" type="button" class="btn btn-primary btn-sm">Switch to Cloud Server</button>
+      </div>
+    </section>
 
     <form id="manual-scan-form" class="card-box">
       <label for="manual-url" class="box-label">Manual URL Scanner</label>
@@ -30,7 +49,7 @@
 
     <label class="checkbox-row">
       <input id="toggle-enabled" type="checkbox" />
-      <span>Enable automatic link checking</span>
+      <span>Enable automatic live risk scanning</span>
     </label>
 
     <div class="btn-row">

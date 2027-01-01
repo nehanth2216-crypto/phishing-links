@@ -1,12 +1,14 @@
 import type { ExtensionConfig, FailPolicy, ManagedKeys, ResolvedConfig } from "./types";
 
+export const CLOUD_API_URL = "https://linksentinel-ai.onrender.com";
+
 export const DEFAULT_CONFIG: ExtensionConfig = {
   enabled: true,
-  apiBaseUrl: "https://linksentinel-ai.onrender.com",
+  apiBaseUrl: CLOUD_API_URL,
   apiKey: "",
   failPolicy: "open",
   requestTimeoutMs: 12000,
-  cacheTtlSeconds: 60,
+  cacheTtlSeconds: 120,
   allowProceedOnBlock: true,
 };
 
@@ -14,8 +16,13 @@ const SKIPPED_PROTOCOLS = new Set([
   "chrome:",
   "chrome-extension:",
   "chrome-search:",
+  "chrome-untrusted:",
   "edge:",
   "brave:",
+  "opera:",
+  "vivaldi:",
+  "arc:",
+  "moz-extension:",
   "about:",
   "file:",
   "view-source:",
@@ -48,34 +55,63 @@ export function normalizeComparableUrl(raw: string): string | null {
   }
 }
 
+export function extractDisplayHost(rawUrl: string): string {
+  if (!rawUrl) return "No URL";
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname) return u.hostname;
+    return `${u.protocol}${u.pathname}`.slice(0, 64) || rawUrl.slice(0, 64);
+  } catch {
+    return rawUrl.slice(0, 64);
+  }
+}
+
+export function isLocalhostUrl(rawUrl: string): boolean {
+  if (!rawUrl) return false;
+  try {
+    const h = new URL(rawUrl).hostname.toLowerCase();
+    return h === "127.0.0.1" || h === "localhost" || h === "::1" || h === "[::1]";
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Strictly skip internal browser schemes and the configured LinkSentinel AI API/admin server itself.
+ * Returns a plain-English reason if a URL must NOT be sent to the backend,
+ * or null if it should be live-scanned.
+ * Strictly skips internal browser schemes and the configured LinkSentinel AI server itself.
  */
-export function shouldSkipUrl(rawUrl: string, apiBaseUrl: string): boolean {
-  if (!rawUrl) return true;
+export function getSkipReason(rawUrl: string, apiBaseUrl: string): string | null {
+  if (!rawUrl) {
+    return "No website address in this tab.";
+  }
   let parsed: URL;
   try {
     parsed = new URL(rawUrl);
   } catch {
-    return true;
+    return "This tab does not contain a standard web address.";
   }
   if (SKIPPED_PROTOCOLS.has(parsed.protocol)) {
-    return true;
+    return "Internal browser page — not scanned for privacy.";
   }
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    return true;
+    return "Only http:// and https:// websites are scanned.";
   }
   if (apiBaseUrl) {
     try {
       const apiOrigin = new URL(apiBaseUrl).origin;
       if (parsed.origin === apiOrigin) {
-        return true;
+        return "Your LinkSentinel AI server page — skipped automatically.";
       }
     } catch {
       // Ignore invalid base URL here; checker handles missing/bad server config.
     }
   }
-  return false;
+  return null;
+}
+
+export function shouldSkipUrl(rawUrl: string, apiBaseUrl: string): boolean {
+  return getSkipReason(rawUrl, apiBaseUrl) !== null;
 }
 
 function clampInt(val: unknown, fallback: number, min: number, max: number): number {

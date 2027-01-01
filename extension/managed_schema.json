@@ -25,7 +25,7 @@
     "requestTimeoutMs": {
       "type": "integer",
       "title": "Request Timeout (ms)",
-      "description": "Timeout for each /api/v1/check request (500-10000 ms)."
+      "description": "Timeout for each link-check request (500-60000 ms)."
     },
     "cacheTtlSeconds": {
       "type": "integer",
