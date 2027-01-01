@@ -18,14 +18,14 @@
       <form id="options-form">
         <div class="field">
           <label for="apiBaseUrl">Server URL</label>
-          <input id="apiBaseUrl" type="text" placeholder="http://127.0.0.1:8000" required />
-          <div class="hint">Base URL of your LinkSentinel AI backend (no trailing slash). The extension skips checking this origin.</div>
+          <input id="apiBaseUrl" type="text" placeholder="https://linksentinel-ai.onrender.com" required />
+          <div class="hint">Base URL of your LinkSentinel AI backend (no trailing slash). Defaults to your deployed Render API.</div>
         </div>
 
         <div class="field">
-          <label for="apiKey">Extension API Key</label>
-          <input id="apiKey" type="password" placeholder="plk_..." autocomplete="off" />
-          <div class="hint">Issued from Admin Console → Settings / API Keys. Stored locally and sent only to your configured server.</div>
+          <label for="apiKey">Extension API Key (optional)</label>
+          <input id="apiKey" type="password" placeholder="plk_... (leave blank for public scan mode)" autocomplete="off" />
+          <div class="hint">Leave blank for instant URL-only live scanning. Add a key from Admin Console → Settings / API Keys for org allow/blocklists and false-positive reporting.</div>
         </div>
 
         <div class="field">
@@ -38,7 +38,7 @@
 
         <div class="field">
           <label for="requestTimeoutMs">Request Timeout (ms)</label>
-          <input id="requestTimeoutMs" type="number" min="500" max="10000" step="100" />
+          <input id="requestTimeoutMs" type="number" min="500" max="60000" step="100" />
         </div>
 
         <div class="field">

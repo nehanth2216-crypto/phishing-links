@@ -41,18 +41,18 @@ export async function checkUrlWithPolicy(
   rawUrl: string,
   config: ExtensionConfig,
   cache: ClientVerdictCache
-): Promise<{ action: "allow" | "interstitial"; pending?: PendingVerdict; errorMessage?: string }> {
+): Promise<{ action: "allow" | "interstitial"; score100?: number; pending?: PendingVerdict; errorMessage?: string }> {
   const normalizedKey = normalizeComparableUrl(rawUrl) || rawUrl;
 
   if (!config.enabled || cache.isBypassed(normalizedKey)) {
     return { action: "allow" };
   }
 
-  if (!config.apiBaseUrl || !config.apiKey) {
+  if (!config.apiBaseUrl) {
     return failOutcome(
       config,
       rawUrl,
-      "LinkSentinel AI is not yet configured with a server URL and API key."
+      "LinkSentinel AI is missing a server URL. Open Options to configure it."
     );
   }
 
@@ -61,16 +61,27 @@ export async function checkUrlWithPolicy(
     return toOutcome(cached, rawUrl, config);
   }
 
+  // Use authenticated /api/v1/check when an organization API key is configured;
+  // otherwise use rate-limited URL-only /api/v1/public-scan so downloaded installs work immediately.
+  const useAuthenticatedCheck = Boolean(config.apiKey);
+  const endpoint = useAuthenticatedCheck
+    ? `${config.apiBaseUrl}/api/v1/check`
+    : `${config.apiBaseUrl}/api/v1/public-scan`;
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (useAuthenticatedCheck) {
+    headers["X-API-Key"] = config.apiKey;
+  }
+  const body = useAuthenticatedCheck
+    ? { url: rawUrl, context: { source: "extension" } }
+    : { url: rawUrl };
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), config.requestTimeoutMs);
   try {
-    const resp = await fetch(`${config.apiBaseUrl}/api/v1/check`, {
+    const resp = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-API-Key": config.apiKey,
-      },
-      body: JSON.stringify({ url: rawUrl, context: { source: "extension" } }),
+      headers,
+      body: JSON.stringify(body),
       signal: controller.signal,
     });
 
@@ -98,8 +109,8 @@ export async function checkUrlWithPolicy(
       config,
       rawUrl,
       isTimeout
-        ? "LinkSentinel AI took too long to respond while checking this link."
-        : "Unable to reach your organization's LinkSentinel AI server."
+        ? "LinkSentinel AI timed out (free server may be waking up — try again in a few seconds)."
+        : "Unable to reach the LinkSentinel AI server."
     );
   } finally {
     clearTimeout(timer);
@@ -110,16 +121,24 @@ function toOutcome(
   data: CheckApiResponse,
   rawUrl: string,
   config: ExtensionConfig
-): { action: "allow" | "interstitial"; pending?: PendingVerdict } {
+): { action: "allow" | "interstitial"; score100?: number; pending?: PendingVerdict } {
+  const score100 =
+    typeof data.risk_score_100 === "number"
+      ? data.risk_score_100
+      : typeof data.risk_score === "number"
+      ? Math.round(data.risk_score * 100)
+      : undefined;
   if (data.verdict === "allow") {
-    return { action: "allow" };
+    return { action: "allow", score100 };
   }
   return {
     action: "interstitial",
+    score100,
     pending: {
       token: randomToken(),
       targetUrl: data.normalized_url || rawUrl,
       verdict: data.verdict,
+      score100,
       reasons: Array.isArray(data.reasons) && data.reasons.length
         ? data.reasons
         : ["This link showed signs commonly seen in phishing websites."],
@@ -133,7 +152,7 @@ function toOutcome(
   };
 }
 
-export async function testApiConnection(apiBaseUrl: string, timeoutMs = 4000): Promise<HealthResult> {
+export async function testApiConnection(apiBaseUrl: string, timeoutMs = 15000): Promise<HealthResult> {
   if (!apiBaseUrl) {
     return { ok: false, statusText: "Server URL is empty or invalid." };
   }
@@ -174,7 +193,7 @@ export async function submitFalsePositive(
   note: string
 ): Promise<{ ok: boolean; message: string }> {
   if (!config.apiBaseUrl || !config.apiKey) {
-    return { ok: false, message: "Extension is missing server URL or API key." };
+    return { ok: false, message: "Add an organization API key in Options to send false-positive reports to IT." };
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), config.requestTimeoutMs);

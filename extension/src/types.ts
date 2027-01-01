@@ -71,6 +71,7 @@ export interface PendingVerdict {
   token: string;
   targetUrl: string;
   verdict: "warn" | "block";
+  score100?: number;
   reasons: string[];
   highlights: HighlightSpan[];
   verdictId: string | null;
@@ -82,6 +83,7 @@ export interface PendingVerdict {
 
 export interface CheckOutcome {
   action: "allow" | "interstitial";
+  score100?: number;
   pending?: PendingVerdict;
   errorMessage?: string;
 }

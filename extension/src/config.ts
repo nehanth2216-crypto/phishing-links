@@ -2,10 +2,10 @@ import type { ExtensionConfig, FailPolicy, ManagedKeys, ResolvedConfig } from ".
 
 export const DEFAULT_CONFIG: ExtensionConfig = {
   enabled: true,
-  apiBaseUrl: "http://127.0.0.1:8000",
+  apiBaseUrl: "https://linksentinel-ai.onrender.com",
   apiKey: "",
   failPolicy: "open",
-  requestTimeoutMs: 3500,
+  requestTimeoutMs: 12000,
   cacheTtlSeconds: 60,
   allowProceedOnBlock: true,
 };
@@ -117,7 +117,7 @@ export async function loadConfig(): Promise<ResolvedConfig> {
       localRaw.requestTimeoutMs,
       DEFAULT_CONFIG.requestTimeoutMs,
       500,
-      10000
+      60000
     ),
     cacheTtlSeconds: clampInt(
       localRaw.cacheTtlSeconds,
@@ -142,7 +142,7 @@ export async function loadConfig(): Promise<ResolvedConfig> {
       } else if (key === "failPolicy") {
         merged.failPolicy = asFailPolicy(managedRaw[key], merged.failPolicy);
       } else if (key === "requestTimeoutMs") {
-        merged.requestTimeoutMs = clampInt(managedRaw[key], merged.requestTimeoutMs, 500, 10000);
+        merged.requestTimeoutMs = clampInt(managedRaw[key], merged.requestTimeoutMs, 500, 60000);
       } else if (key === "cacheTtlSeconds") {
         merged.cacheTtlSeconds = clampInt(managedRaw[key], merged.cacheTtlSeconds, 10, 300);
       } else if (key === "enabled" && typeof managedRaw[key] === "boolean") {

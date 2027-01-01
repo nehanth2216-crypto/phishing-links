@@ -7,10 +7,22 @@ function renderStatus(config: ExtensionConfig, managed: ManagedKeys, cacheSize: 
   const main = document.getElementById("status-main")!;
   const toggle = document.getElementById("toggle-enabled") as HTMLInputElement;
 
-  pill.textContent = config.enabled ? "Protected" : "Paused";
-  pill.className = config.enabled ? "pill" : "pill pill-off";
-  banner.className = config.enabled ? "status-banner" : "status-banner off";
-  main.textContent = config.enabled ? "Protection active" : "Protection paused";
+  if (!config.enabled) {
+    pill.textContent = "Paused";
+    pill.className = "pill pill-off";
+    banner.className = "status-banner off";
+    main.textContent = "Protection paused";
+  } else if (config.apiKey) {
+    pill.textContent = "Protected";
+    pill.className = "pill";
+    banner.className = "status-banner";
+    main.textContent = "Protection active (API key)";
+  } else {
+    pill.textContent = "Live Scan";
+    pill.className = "pill pill-preview";
+    banner.className = "status-banner preview";
+    main.textContent = "Live protection active (public mode)";
+  }
   toggle.checked = config.enabled;
   toggle.disabled = Boolean(managed.enabled);
 
@@ -57,11 +69,13 @@ function init(): void {
       }
       if (res.action === "allow" && !res.errorMessage) {
         scanResult.className = "scan-result safe";
-        scanResult.textContent = "Safe — no phishing warning signs detected.";
+        const scoreText = typeof res.score100 === "number" ? ` (${res.score100}/100)` : "";
+        scanResult.textContent = `Safe${scoreText} — this link appears safe based on the available analysis.`;
       } else if (res.pending) {
         scanResult.className = res.pending.verdict === "block" ? "scan-result block" : "scan-result warn";
         const heading = res.pending.verdict === "block" ? "Phishing" : "Suspicious";
-        scanResult.textContent = `${heading}: ${res.pending.reasons[0] || "Check this link carefully."}`;
+        const scoreText = typeof res.pending.score100 === "number" ? ` (${res.pending.score100}/100)` : "";
+        scanResult.textContent = `${heading}${scoreText}: ${res.pending.reasons[0] || "Check this link carefully."}`;
       } else {
         scanResult.className = "scan-result warn";
         scanResult.textContent = res.errorMessage || "Scan unavailable.";

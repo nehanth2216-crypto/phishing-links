@@ -68,6 +68,11 @@ body {
   background: #141728;
 }
 
+.status-banner.preview {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.12);
+}
+
 .status-dot {
   width: 8px;
   height: 8px;
@@ -80,6 +85,10 @@ body {
   background: #71717a;
 }
 
+.status-banner.preview .status-dot {
+  background: #818cf8;
+}
+
 .status-main {
   font-size: 12px;
   font-weight: 600;
@@ -88,6 +97,10 @@ body {
 
 .status-banner.off .status-main {
   color: #d4d4d8;
+}
+
+.status-banner.preview .status-main {
+  color: #c7d2fe;
 }
 
 .status-line {
@@ -174,6 +187,12 @@ body {
   border-color: #373d61;
   background: #262b46;
   color: #a3a3a3;
+}
+
+.pill-preview {
+  border-color: rgba(129, 140, 248, 0.5);
+  background: rgba(99, 102, 241, 0.18);
+  color: #c7d2fe;
 }
 
 .field {
