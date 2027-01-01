@@ -1209,7 +1209,7 @@ export function LandingPage({ onOpenAdmin }: { onOpenAdmin: () => void }) {
         </div>
         <div className="border-t border-white/[0.08]">
           <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs text-[#94a3b8] sm:px-8 lg:px-10">
-            <span>© 2027 LinkSentinel AI · Cehpoint Self-Hosted Edition</span>
+            <span>© 2027 LinkSentinel AI · Self-Hosted Edition</span>
             <span className="font-mono-tight inline-flex items-center gap-1.5 text-[#cbd5e1]">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               v{meta?.version || "0.1.0"}
