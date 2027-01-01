@@ -1,0 +1,246 @@
+{
+  "brands": [
+    {
+      "name": "Microsoft",
+      "tokens": ["microsoft", "microsoftonline", "office365", "onedrive", "outlook", "sharepoint", "azure"],
+      "official_domains": [
+        "microsoft.com",
+        "microsoftonline.com",
+        "office.com",
+        "office365.com",
+        "live.com",
+        "outlook.com",
+        "onedrive.com",
+        "sharepoint.com",
+        "azure.com",
+        "windows.net",
+        "msauth.net",
+        "msecnd.net"
+      ]
+    },
+    {
+      "name": "Google",
+      "tokens": ["google", "gmail", "googlemail", "workspace", "youtube"],
+      "official_domains": [
+        "google.com",
+        "gmail.com",
+        "googlemail.com",
+        "googleapis.com",
+        "gstatic.com",
+        "youtube.com",
+        "withgoogle.com",
+        "google.co.uk",
+        "google.co.in"
+      ]
+    },
+    {
+      "name": "Apple",
+      "tokens": ["apple", "icloud", "appleid", "itunes"],
+      "official_domains": ["apple.com", "icloud.com", "itunes.com", "me.com", "mzstatic.com"]
+    },
+    {
+      "name": "PayPal",
+      "tokens": ["paypal"],
+      "official_domains": ["paypal.com", "paypalobjects.com", "paypal.me"]
+    },
+    {
+      "name": "Amazon",
+      "tokens": ["amazon", "awsamazon", "primevideo"],
+      "official_domains": [
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.in",
+        "amazon.de",
+        "amazon.ca",
+        "amazonaws.com",
+        "primevideo.com",
+        "a2z.com"
+      ]
+    },
+    {
+      "name": "Meta",
+      "tokens": ["facebook", "instagram", "whatsapp", "messenger"],
+      "official_domains": ["facebook.com", "fb.com", "instagram.com", "whatsapp.com", "messenger.com", "meta.com"]
+    },
+    {
+      "name": "LinkedIn",
+      "tokens": ["linkedin"],
+      "official_domains": ["linkedin.com", "licdn.com"]
+    },
+    {
+      "name": "Netflix",
+      "tokens": ["netflix"],
+      "official_domains": ["netflix.com", "nflxext.com"]
+    },
+    {
+      "name": "Dropbox",
+      "tokens": ["dropbox"],
+      "official_domains": ["dropbox.com", "dropboxstatic.com", "dropboxusercontent.com"]
+    },
+    {
+      "name": "DocuSign",
+      "tokens": ["docusign"],
+      "official_domains": ["docusign.com", "docusign.net"]
+    },
+    {
+      "name": "Adobe",
+      "tokens": ["adobe", "acrobat"],
+      "official_domains": ["adobe.com", "adobe.io", "acrobat.com"]
+    },
+    {
+      "name": "Slack",
+      "tokens": ["slack"],
+      "official_domains": ["slack.com", "slack-edge.com"]
+    },
+    {
+      "name": "Zoom",
+      "tokens": ["zoom"],
+      "official_domains": ["zoom.us", "zoom.com"]
+    },
+    {
+      "name": "GitHub",
+      "tokens": ["github"],
+      "official_domains": ["github.com", "githubusercontent.com"]
+    },
+    {
+      "name": "Okta",
+      "tokens": ["okta"],
+      "official_domains": ["okta.com", "oktapreview.com"]
+    },
+    {
+      "name": "Salesforce",
+      "tokens": ["salesforce"],
+      "official_domains": ["salesforce.com", "force.com"]
+    },
+    {
+      "name": "Intuit",
+      "tokens": ["intuit", "quickbooks", "turbotax"],
+      "official_domains": ["intuit.com", "quickbooks.com", "turbotax.com"]
+    },
+    {
+      "name": "Stripe",
+      "tokens": ["stripe"],
+      "official_domains": ["stripe.com", "stripe.network"]
+    },
+    {
+      "name": "Shopify",
+      "tokens": ["shopify"],
+      "official_domains": ["shopify.com", "myshopify.com"]
+    },
+    {
+      "name": "Chase",
+      "tokens": ["chase", "jpmorgan"],
+      "official_domains": ["chase.com", "jpmorgan.com", "jpmorganchase.com"]
+    },
+    {
+      "name": "Bank of America",
+      "tokens": ["bankofamerica", "bofa"],
+      "official_domains": ["bankofamerica.com", "bofa.com"]
+    },
+    {
+      "name": "Wells Fargo",
+      "tokens": ["wellsfargo"],
+      "official_domains": ["wellsfargo.com"]
+    },
+    {
+      "name": "Citi",
+      "tokens": ["citibank", "citigroup"],
+      "official_domains": ["citi.com", "citibank.com", "citigroup.com"]
+    },
+    {
+      "name": "HSBC",
+      "tokens": ["hsbc"],
+      "official_domains": ["hsbc.com", "hsbc.co.uk"]
+    },
+    {
+      "name": "FedEx",
+      "tokens": ["fedex"],
+      "official_domains": ["fedex.com"]
+    },
+    {
+      "name": "UPS",
+      "tokens": ["upsdelivery", "upstracking"],
+      "official_domains": ["ups.com"]
+    },
+    {
+      "name": "DHL",
+      "tokens": ["dhlexpress", "dhlparcel"],
+      "official_domains": ["dhl.com", "dhl.de"]
+    },
+    {
+      "name": "USPS",
+      "tokens": ["usps"],
+      "official_domains": ["usps.com"]
+    },
+    {
+      "name": "Atlassian",
+      "tokens": ["atlassian", "trello", "confluence"],
+      "official_domains": ["atlassian.com", "atlassian.net", "trello.com"]
+    },
+    {
+      "name": "Coinbase",
+      "tokens": ["coinbase"],
+      "official_domains": ["coinbase.com"]
+    },
+    {
+      "name": "Binance",
+      "tokens": ["binance"],
+      "official_domains": ["binance.com", "binance.us"]
+    },
+    {
+      "name": "Cloudflare",
+      "tokens": ["cloudflare"],
+      "official_domains": ["cloudflare.com"]
+    },
+    {
+      "name": "Yahoo",
+      "tokens": ["yahoo", "yahoomail"],
+      "official_domains": ["yahoo.com", "ymail.com"]
+    },
+    {
+      "name": "State Bank of India (SBI)",
+      "tokens": ["sbi", "onlinesbi", "sbicard"],
+      "official_domains": ["sbi.co.in", "onlinesbi.sbi", "onlinesbi.com", "sbicard.com"]
+    },
+    {
+      "name": "Axis Bank",
+      "tokens": ["axisbank"],
+      "official_domains": ["axisbank.com", "axisbank.co.in"]
+    },
+    {
+      "name": "HDFC Bank",
+      "tokens": ["hdfcbank"],
+      "official_domains": ["hdfcbank.com"]
+    },
+    {
+      "name": "ICICI Bank",
+      "tokens": ["icicibank"],
+      "official_domains": ["icicibank.com"]
+    },
+    {
+      "name": "Kotak Mahindra Bank",
+      "tokens": ["kotakbank", "kotak"],
+      "official_domains": ["kotak.com", "kotakbank.com"]
+    },
+    {
+      "name": "Punjab National Bank (PNB)",
+      "tokens": ["pnb", "pnbindia"],
+      "official_domains": ["pnbindia.in", "netpnb.com"]
+    },
+    {
+      "name": "Paytm",
+      "tokens": ["paytm"],
+      "official_domains": ["paytm.com"]
+    },
+    {
+      "name": "PhonePe",
+      "tokens": ["phonepe"],
+      "official_domains": ["phonepe.com"]
+    },
+    {
+      "name": "IRCTC",
+      "tokens": ["irctc"],
+      "official_domains": ["irctc.co.in"]
+    }
+  ]
+}

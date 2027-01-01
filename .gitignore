@@ -24,8 +24,8 @@ extension/dist/
 *.pem
 *.key
 
-# Runtime data & databases
-data/
+# Runtime data & databases (anchor to repo root so backend/app/data/ stays tracked!)
+/data/
 *.db
 *.db-wal
 *.db-shm

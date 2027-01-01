@@ -1,0 +1,32 @@
+{
+  "high_risk_tlds": [
+    "zip", "mov", "top", "xyz", "tk", "ml", "ga", "cf", "gq", "buzz",
+    "click", "icu", "rest", "cam", "work", "support", "country", "stream",
+    "download", "racing", "win", "bid", "loan", "date", "review", "party",
+    "science", "cricket", "accountant", "faith", "men", "shop", "sbs",
+    "cfd", "quest", "bond", "beauty", "hair", "skin", "vip", "monster", "uno"
+  ],
+  "url_shorteners": [
+    "bit.ly", "tinyurl.com", "t.co", "ow.ly", "rb.gy", "is.gd", "buff.ly",
+    "cutt.ly", "shorturl.at", "tiny.cc", "rebrand.ly", "bl.ink", "lnkd.in",
+    "goo.gl", "bit.do", "s.id", "v.gd", "clk.sh", "adf.ly", "t.ly",
+    "qrco.de", "short.io", "urlz.fr", "mcaf.ee", "su.pr"
+  ],
+  "auth_tokens": [
+    "login", "log-in", "signin", "sign-in", "signon", "verify", "verification",
+    "secure", "security", "account", "acct", "update", "auth", "authenticate",
+    "sso", "mfa", "2fa", "otp", "password", "passwd", "reset", "recover",
+    "recovery", "unlock", "suspend", "suspended", "confirm", "confirmation",
+    "billing", "invoice", "payment", "pay", "wallet", "support", "helpdesk",
+    "bank", "banking", "webmail", "claim", "reward", "urgent", "alert", "kyc",
+    "session", "expired", "expire", "renew", "renewal", "delivery", "parcel",
+    "fee", "customs", "customer", "refund", "pan", "aadhaar", "aadhar",
+    "debit", "credit", "card", "pin", "cvv", "reactivate", "deactivated",
+    "locked", "blocked", "unusual", "unauthorized", "prize", "bonus"
+  ],
+  "redirect_params": [
+    "redirect", "redirect_uri", "redirect_url", "url", "next", "dest",
+    "destination", "continue", "return", "return_to", "returnurl", "goto",
+    "target", "rurl", "u", "link", "redir", "callback", "forward", "ref"
+  ]
+}
