@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: linkguard-backend
+    name: linksentinel-ai
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
@@ -24,7 +24,7 @@ services:
       - key: TRUST_PROXY_HEADERS
         value: "true"
       - key: CORS_ORIGINS
-        value: https://linkguard.vercel.app
+        value: https://linksentinel-ai.vercel.app
     # For persistent SQLite verdicts, rules, API keys, and retrained models across deploys,
     # upgrade `plan: starter` and uncomment the disk below:
     # disk:
