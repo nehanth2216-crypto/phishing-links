@@ -71,7 +71,13 @@ class Settings(BaseSettings):
         if self.env == "prod":
             if self.dev_auto_login:
                 raise ValueError("DEV_AUTO_LOGIN must be false when ENV=prod.")
-            if not self.api_key_pepper or self.api_key_pepper == _DEFAULT_DEV_PEPPER or len(self.api_key_pepper) < 24:
+            pepper_lower = self.api_key_pepper.strip().lower()
+            if (
+                not pepper_lower
+                or self.api_key_pepper == _DEFAULT_DEV_PEPPER
+                or len(self.api_key_pepper) < 24
+                or pepper_lower.startswith(("replace-with-", "change-me", "changeme", "your-"))
+            ):
                 raise ValueError("API_KEY_PEPPER must be set to a strong random secret (>=24 chars) when ENV=prod.")
             if self.enable_sandbox_fetch and len(self.sandbox_internal_token) < 24:
                 raise ValueError("SANDBOX_INTERNAL_TOKEN (>=24 chars) is required when ENABLE_SANDBOX_FETCH=true in prod.")

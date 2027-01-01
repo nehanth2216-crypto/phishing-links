@@ -49,6 +49,10 @@ def test_csrf_and_prod_settings_fail_closed() -> None:
     with pytest.raises(ValueError, match="SANDBOX_INTERNAL_TOKEN"):
         prod_sbx_bad.validate_for_startup()
 
+    prod_placeholder = Settings(env="prod", api_key_pepper="replace-with-strong-random-32-byte-secret")
+    with pytest.raises(ValueError, match="API_KEY_PEPPER"):
+        prod_placeholder.validate_for_startup()
+
     prod_auto_login = Settings(env="prod", api_key_pepper="x" * 32, dev_auto_login=True)
     with pytest.raises(ValueError, match="DEV_AUTO_LOGIN"):
         prod_auto_login.validate_for_startup()

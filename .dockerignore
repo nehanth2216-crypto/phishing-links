@@ -1,0 +1,30 @@
+# Secrets & environment files (never ship into Docker images!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Version control & local runtime data
+.git
+.gitignore
+/data
+*.db
+*.db-wal
+*.db-shm
+
+# Virtual environments, caches & tests
+venv
+.venv
+**/node_modules
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.log
+*.tmp
+tests
+docs
+README.md
+AGENTS.md
