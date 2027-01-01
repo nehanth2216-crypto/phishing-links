@@ -124,7 +124,7 @@ def fetch_public_feed_samples(
     """Fetch an explicitly configured public HTTPS feed (never user-submitted URLs)."""
     validate_public_https_url(feed_url)
     opener = build_opener(_SafeHTTPSRedirectHandler())
-    request = Request(feed_url, headers={"User-Agent": "CehpointPhishingChecker-Retrainer/0.1"})
+    request = Request(feed_url, headers={"User-Agent": "LinkSentinelAI-Retrainer/0.1"})
 
     try:
         with opener.open(request, timeout=timeout) as resp:

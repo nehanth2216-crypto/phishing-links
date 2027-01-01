@@ -1,3 +1,3 @@
-"""Phishing Link Checker (Cehpoint) backend package."""
+"""LinkSentinel AI backend package."""
 
 __version__ = "0.1.0"

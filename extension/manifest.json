@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Cehpoint Link Guard",
+  "name": "LinkSentinel AI",
   "version": "0.1.0",
   "description": "Checks clicked and navigated links against your firm's self-hosted Phishing Link Checker server and explains warnings in plain English.",
   "icons": {
@@ -9,7 +9,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Cehpoint Link Guard",
+    "default_title": "LinkSentinel AI",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

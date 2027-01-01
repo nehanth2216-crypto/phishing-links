@@ -1,4 +1,4 @@
-# Phishing Link Checker (Cehpoint) — Workspace Rules
+# LinkSentinel AI — Workspace Rules
 
 ## Product Goal
 Single-server, installable phishing link checker for small-firm IT admins:

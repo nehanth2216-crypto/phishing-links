@@ -52,7 +52,7 @@ export async function checkUrlWithPolicy(
     return failOutcome(
       config,
       rawUrl,
-      "Link Guard is not yet configured with a server URL and API key."
+      "LinkSentinel AI is not yet configured with a server URL and API key."
     );
   }
 
@@ -75,10 +75,10 @@ export async function checkUrlWithPolicy(
     });
 
     if (resp.status === 429) {
-      return failOutcome(config, rawUrl, "Link Guard check limit was reached temporarily.");
+      return failOutcome(config, rawUrl, "LinkSentinel AI check limit was reached temporarily.");
     }
     if (resp.status === 401) {
-      return failOutcome(config, rawUrl, "Your Link Guard API key was rejected or revoked.");
+      return failOutcome(config, rawUrl, "Your LinkSentinel AI API key was rejected or revoked.");
     }
     if (!resp.ok) {
       return failOutcome(
@@ -98,8 +98,8 @@ export async function checkUrlWithPolicy(
       config,
       rawUrl,
       isTimeout
-        ? "Link Guard took too long to respond while checking this link."
-        : "Unable to reach your organization's Link Guard server."
+        ? "LinkSentinel AI took too long to respond while checking this link."
+        : "Unable to reach your organization's LinkSentinel AI server."
     );
   } finally {
     clearTimeout(timer);

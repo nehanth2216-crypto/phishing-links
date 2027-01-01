@@ -28,6 +28,6 @@ services:
     # For persistent SQLite verdicts, rules, API keys, and retrained models across deploys,
     # upgrade `plan: starter` and uncomment the disk below:
     # disk:
-    #   name: linkguard-data
+    #   name: linksentinel-ai-data
     #   mountPath: /app/data
     #   sizeGB: 1

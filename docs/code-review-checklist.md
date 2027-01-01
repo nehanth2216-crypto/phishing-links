@@ -1,4 +1,4 @@
-# Cehpoint Human Code Review Checklist
+# LinkSentinel AI Human Code Review Checklist
 
 Use this checklist before approving each stage diff and before deploying to a firm server.
 

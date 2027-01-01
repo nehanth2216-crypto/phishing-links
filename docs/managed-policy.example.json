@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "apiBaseUrl": "https://linkguard.yourfirm.internal",
+  "apiBaseUrl": "https://linksentinel-ai.onrender.com",
   "apiKey": "REPLACE_WITH_ISSUED_PLK_EXTENSION_KEY",
   "failPolicy": "open",
   "requestTimeoutMs": 3500,

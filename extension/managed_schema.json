@@ -4,17 +4,17 @@
     "enabled": {
       "type": "boolean",
       "title": "Enable link checking",
-      "description": "When set by IT policy, controls whether Link Guard checks links."
+      "description": "When set by IT policy, controls whether LinkSentinel AI checks links."
     },
     "apiBaseUrl": {
       "type": "string",
-      "title": "Link Guard Server URL",
-      "description": "Base URL of your firm's Phishing Link Checker backend (e.g., https://linkguard.internal)."
+      "title": "LinkSentinel AI Server URL",
+      "description": "Base URL of your firm's LinkSentinel AI backend (e.g., https://linksentinel-ai.onrender.com)."
     },
     "apiKey": {
       "type": "string",
       "title": "Extension API Key",
-      "description": "Hashed server-side API key issued from the Link Guard Admin Console."
+      "description": "Hashed server-side API key issued from the LinkSentinel AI Admin Console."
     },
     "failPolicy": {
       "type": "string",

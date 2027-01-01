@@ -56,7 +56,7 @@ def create_app(
         engine.dispose()
 
     app = FastAPI(
-        title="Phishing Link Checker API",
+        title="LinkSentinel AI API",
         version="0.1.0",
         lifespan=lifespan,
         docs_url="/api/docs" if cfg.env != "prod" else None,

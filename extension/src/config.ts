@@ -49,7 +49,7 @@ export function normalizeComparableUrl(raw: string): string | null {
 }
 
 /**
- * Strictly skip internal browser schemes and the configured Link Guard API/admin server itself.
+ * Strictly skip internal browser schemes and the configured LinkSentinel AI API/admin server itself.
  */
 export function shouldSkipUrl(rawUrl: string, apiBaseUrl: string): boolean {
   if (!rawUrl) return true;
