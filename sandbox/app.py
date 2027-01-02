@@ -16,7 +16,7 @@ _MAX_CONCURRENCY = 2
 _SEMAPHORE = asyncio.Semaphore(_MAX_CONCURRENCY)
 _TOKEN = os.environ.get("SANDBOX_INTERNAL_TOKEN", "")
 
-app = FastAPI(title="Cehpoint Isolated Sandbox Worker", docs_url=None, redoc_url=None)
+app = FastAPI(title="LinkSentinel AI Isolated Sandbox Worker", docs_url=None, redoc_url=None)
 
 
 class InspectRequest(BaseModel):
