@@ -125,7 +125,7 @@ def test_model_activate_and_rollback_flushes_verdict_cache(tmp_path: Path) -> No
         csrf = client.post("/api/v1/admin/auth/login", json={"username": "admin", "password": "AdminPass!123"}).json()["csrf_token"]
 
         # Seed verdict cache.
-        app.state.plc_state.cache.set("v1.0.0-starter", "abc123", "example.com", "example.com", {"verdict": "allow"})
+        app.state.plc_state.cache.set(base_meta.version, "abc123", "example.com", "example.com", {"verdict": "allow"})
         assert app.state.plc_state.cache.stats()["entries"] == 1
 
         cmp_resp = client.get("/api/v1/admin/models/compare?candidate=v1.1.0-cand")
@@ -137,9 +137,9 @@ def test_model_activate_and_rollback_flushes_verdict_cache(tmp_path: Path) -> No
         assert act.json()["status"] == "active"
         assert app.state.plc_state.cache.stats()["entries"] == 0
 
-        rb = client.post("/api/v1/admin/models/v1.0.0-starter/rollback", headers={"X-CSRF-Token": csrf})
+        rb = client.post(f"/api/v1/admin/models/{base_meta.version}/rollback", headers={"X-CSRF-Token": csrf})
         assert rb.status_code == 200
-        assert rb.json()["version"] == "v1.0.0-starter"
+        assert rb.json()["version"] == base_meta.version
         assert rb.json()["status"] == "active"
 
 

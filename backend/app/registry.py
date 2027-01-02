@@ -156,7 +156,7 @@ class ModelRegistry:
         os.close(fd)
         tmp_path = Path(tmp_name)
         try:
-            joblib.dump(model, tmp_path)
+            joblib.dump(model, tmp_path, compress=("lzma", 3))
             os.replace(tmp_path, artifact_file)
         except Exception:
             tmp_path.unlink(missing_ok=True)

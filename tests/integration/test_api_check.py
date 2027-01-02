@@ -57,7 +57,8 @@ def test_health_check_and_auth_separation(api_env) -> None:
     assert h.status_code == 200
     body = h.json()
     assert body["status"] == "ok"
-    assert body["active_model"]["is_starter"] is True
+    assert body["active_model"]["version"] == "v1.1.0-realfeed"
+    assert body["active_model"]["is_starter"] is False
     assert body["sandbox"]["status"] == "disabled"
 
     # Missing API key rejected.

@@ -35,10 +35,12 @@ extension/dist/
 *.tmp
 *.bak
 
-# Candidate / scratch models (keep bundled starter model tracked!)
+# Candidate / scratch models (keep bundled starter and released real-feed models tracked!)
 model_store/versions/*
 !model_store/versions/v1.0.0-starter/
 model_store/versions/v1.0.0-starter/*.tmp
+!model_store/versions/v1.1.0-realfeed/
+model_store/versions/v1.1.0-realfeed/*.tmp
 
 # OS & editor files
 .DS_Store

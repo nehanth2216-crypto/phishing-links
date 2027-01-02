@@ -31,7 +31,8 @@ def test_offline_retrain_saves_candidate_only_and_zero_domain_overlap(
     registry = ModelRegistry(store)
     original_active = registry.get_active_metadata()
     assert original_active is not None
-    assert original_active.is_starter is True
+    assert original_active.version == "v1.1.0-realfeed"
+    assert original_active.is_starter is False
 
     rc = cli.main(
         [
@@ -74,7 +75,8 @@ def test_check_url_cli_hides_raw_features_unless_technical(
     assert rc == 0
     payload = json.loads(capsys.readouterr().out)
     assert "technical_details" not in payload
-    assert payload["is_starter_model"] is True
+    assert payload["model_version"] == "v1.1.0-realfeed"
+    assert payload["is_starter_model"] is False
     assert payload["verdict"] in {"warn", "block"}
     assert payload["reasons"]
 

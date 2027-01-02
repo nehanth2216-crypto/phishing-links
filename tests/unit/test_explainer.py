@@ -16,6 +16,12 @@ _RAW_ASSIGN_RE = re.compile(r"\b[a-z_]{3,}\s*=\s*-?\d")
 @pytest.fixture(scope="module")
 def starter_model_and_meta():
     registry = ModelRegistry()
+    return registry.load_model("v1.0.0-starter")
+
+
+@pytest.fixture(scope="module")
+def active_model_and_meta():
+    registry = ModelRegistry()
     return registry.load_active_model()
 
 
@@ -31,8 +37,8 @@ def starter_model_and_meta():
         "https://bit.ly/9aBc123",
     ],
 )
-def test_contributions_sum_exactly_to_raw_margin(starter_model_and_meta, url: str) -> None:
-    model, _meta = starter_model_and_meta
+def test_contributions_sum_exactly_to_raw_margin(active_model_and_meta, url: str) -> None:
+    model, _meta = active_model_and_meta
     feats = extract_features(url)
     bias, raw_margin, contribs = compute_tree_contributions(model, feats.vector)
     reconstructed = bias + sum(contribs.values())
@@ -67,8 +73,8 @@ def test_user_reasons_are_plain_english_with_no_feature_names(starter_model_and_
         assert 0 <= span.start < span.end <= len(feats.normalized.display_url)
 
 
-def test_official_domain_allow_message(starter_model_and_meta) -> None:
-    model, meta = starter_model_and_meta
+def test_official_domain_allow_message(active_model_and_meta) -> None:
+    model, meta = active_model_and_meta
     feats = extract_features("https://accounts.google.com/signin")
     score = float(model.predict_proba([feats.vector])[0, 1])
     assert score < meta.warn_threshold

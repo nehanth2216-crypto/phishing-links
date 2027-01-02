@@ -590,6 +590,12 @@ def analyze_url_offline(
     if domain_status == "official_brand" and rule_score_100 == 0:
         final_score_100 = ml_score_100
         formula = "official_domain_ml_only"
+    elif domain_status == "reserved_invalid" and rule_score_100 == 0:
+        # RFC 2606 .invalid/.test/.example TLDs never appear in real public feeds;
+        # avoid out-of-distribution ML guesses when zero security indicators fire.
+        final_score_100 = min(int(round(0.55 * ml_score_100 + 0.45 * rule_score_100)), 20)
+        floor_applied = "reserved_tld_no_indicators_cap"
+        formula = "min(0.55*ml + 0.45*rules, 20)"
     else:
         blended = int(round(0.55 * ml_score_100 + 0.45 * rule_score_100))
         if strong_family_count >= 2 and rule_score_100 >= 70:

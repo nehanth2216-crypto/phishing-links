@@ -1,0 +1,139 @@
+{
+  "version": "v1.1.0-realfeed",
+  "status": "active",
+  "is_starter": false,
+  "algorithm": "GradientBoostingClassifier",
+  "artifact_path": "versions/v1.1.0-realfeed/model.joblib",
+  "artifact_sha256": "c3b92c91086d7e05984fd40831bd839b658871adbdc823875e562647452390e8",
+  "feature_schema_version": "v1",
+  "feature_names": [
+    "url_len",
+    "host_len",
+    "path_len",
+    "query_len",
+    "digit_ratio_url",
+    "digit_ratio_host",
+    "special_char_ratio",
+    "uppercase_ratio_raw",
+    "subdomain_depth",
+    "max_label_len",
+    "hyphen_count_host",
+    "query_param_count",
+    "percent_encoded_count",
+    "double_slash_in_path",
+    "host_entropy",
+    "registrable_label_entropy",
+    "path_entropy",
+    "url_entropy",
+    "auth_token_count_host",
+    "auth_token_count_path_query",
+    "has_http_token_in_host",
+    "is_plain_http_with_auth_token",
+    "is_official_brand_domain",
+    "brand_lookalike_score",
+    "brand_in_subdomain_or_path",
+    "is_high_risk_tld",
+    "tld_len",
+    "is_ipv4_literal",
+    "is_ipv6_literal",
+    "is_obfuscated_ip",
+    "has_at_symbol",
+    "has_non_standard_port",
+    "has_scheme_port_mismatch",
+    "is_punycode",
+    "has_non_ascii_idn",
+    "has_mixed_script_label",
+    "confusable_char_count",
+    "is_url_shortener",
+    "has_redirect_param"
+  ],
+  "warn_threshold": 0.3,
+  "block_threshold": 0.7,
+  "training_sources": {
+    "kind": "real_public_feeds",
+    "openphish": {
+      "path": "openphish.txt",
+      "sha256": "53eb99622dad56d5f3a512786114bc706f91a17e48cd5bf79151c1f0e1157fd4",
+      "count": 251
+    },
+    "phishing_army": {
+      "path": "phishing_army.txt",
+      "sha256": "6f09ce7d5b9a5d70e48ffb5224dfaeda06771da7c9cd3bbf42242f6c6d3e648d",
+      "count": 15749,
+      "excluded_in_tranco_top100k": 17
+    },
+    "tranco": {
+      "path": "tranco_top1m.zip",
+      "sha256": "67e82cb933872101247095ea0c0c67bc4449501fca7ae04365f0c212d95c8fa1",
+      "count": 16000,
+      "pool_range": "ranks 1-100000 (excluding Phishing Army)",
+      "list_id": "WNVN9"
+    },
+    "label_conflicts_dropped": 0,
+    "total_deduped": 31990,
+    "benign_count": 16000,
+    "phishing_count": 15990,
+    "seed": 42,
+    "official_brand_train_only_count": 321
+  },
+  "metrics": {
+    "accuracy": 0.8554,
+    "precision": 0.8878,
+    "recall": 0.8136,
+    "f1": 0.8491,
+    "roc_auc": 0.9357,
+    "fpr": 0.1027,
+    "brier_score": 0.0996,
+    "confusion_matrix": [
+      [
+        3589,
+        411
+      ],
+      [
+        745,
+        3252
+      ]
+    ],
+    "threshold": 0.5,
+    "split_strategy": "StratifiedGroupKFold(n_splits=4, grouped_by=registrable_domain)",
+    "train_size": 24314,
+    "test_size": 7997,
+    "domain_overlap_count": 0,
+    "feature_count": 39,
+    "calibration": {
+      "method": "platt_sigmoid",
+      "coef": 1.0,
+      "intercept": 0.0,
+      "oof_brier_uncalibrated": 0.1071,
+      "oof_brier_calibrated": 0.1071
+    },
+    "openphish_holdout": {
+      "count": 89,
+      "recall_at_0_5": 0.9663,
+      "recall_at_0_3": 0.9888
+    },
+    "baseline_active_on_same_real_holdout": {
+      "version": "v1.0.0-starter",
+      "accuracy": 0.4979,
+      "precision": 0.4211,
+      "recall": 0.012,
+      "f1": 0.0234,
+      "roc_auc": 0.1955,
+      "fpr": 0.0165,
+      "brier_score": 0.4945,
+      "confusion_matrix": [
+        [
+          3934,
+          66
+        ],
+        [
+          3949,
+          48
+        ]
+      ]
+    }
+  },
+  "created_at": "2027-01-02T10:47:41.189429Z",
+  "activated_at": "2027-01-02T10:47:58.822984Z",
+  "notes": "Trained on real public feeds (OpenPhish Community Feed + Phishing Army vs. Tranco WNVN9) with zero path augmentation and zero train/test domain overlap."
+}

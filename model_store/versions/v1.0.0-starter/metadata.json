@@ -1,6 +1,6 @@
 {
   "version": "v1.0.0-starter",
-  "status": "active",
+  "status": "archived",
   "is_starter": true,
   "algorithm": "GradientBoostingClassifier",
   "artifact_path": "versions/v1.0.0-starter/model.joblib",
